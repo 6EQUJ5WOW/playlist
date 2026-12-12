@@ -360,6 +360,40 @@ Do not generate an Apple Music playlist at this stage.
 
 The next phase will use the validated unique-song catalog to create an Apple Music-importable playlist, preserving song title, artist, and version information.
 
+## 1977–1989 track afterlife scoring
+
+The afterlife-scoring deliverables are `scored.csv` and `afterlife_report.md`.
+Generate a fail-closed snapshot from the imported playlist with:
+
+```sh
+python3 score_afterlife.py \
+  --input 1977-1989_Apple_Music_import.csv \
+  --output scored.csv \
+  --report afterlife_report.md \
+  --cache afterlife_cache.sqlite3
+```
+
+`score_afterlife.py` is an offline fallback exporter, not a research engine. It
+does not make chart, cover/sample, media-use, or retrospective claims. When
+external source results are unavailable, it marks every criterion
+`manual_check`, sets match confidence to low, and keeps every row in review.
+Its SQLite file records this fallback run's source availability and per-row
+state. It is not a cache of API responses or a resumable online research run.
+Do not treat unavailable sources as negative findings or use this snapshot to
+cut tracks.
+
+### Current run coverage
+
+The only direct source probe attempted here was the MusicBrainz API, which
+failed with `Could not resolve host`. Chart, cover/sample, media-use,
+critical-reappraisal, and Last.fm sources were not reached. No source results
+were retrieved. Therefore the recorded verified-hit count is zero for each
+source group, with zero evaluated rows; this is **not** a zero-percent hit
+rate. The current 1,627-row input snapshot is entirely `review`, with no cuts,
+blank MBIDs, and blank evidence URLs. A complete evidence-backed scoring run
+remains blocked until source access and the corresponding research
+integrations are available.
+
 ⸻
 
 Execution priorities
